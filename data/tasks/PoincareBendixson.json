@@ -1,0 +1,28 @@
+{
+  "slug": "PoincareBendixson",
+  "issue": "TuriMath/poincare-bendixson-theorem#1",
+  "tier": 3,
+  "source": "Wikipedia 'Poincaré–Bendixson theorem', after Teschl, ODEs and Dynamical Systems, Thm 7.16",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {
+    "formalize_rounds": 1,
+    "equiv": 1,
+    "prove": 4
+  },
+  "mathlib_lemmas": [
+    "mem_omegaLimit_singleton_iff_mapClusterPt",
+    "isClosed_omegaLimit",
+    "Disjoint.exists_thickenings",
+    "IsCompact.exists_mapClusterPt",
+    "intermediate_value_Icc",
+    "Function.Periodic.compact_of_continuous",
+    "Set.Countable.isTotallyDisconnected",
+    "strictMonoOn_of_deriv_pos",
+    "IsPicardLindelof.of_time_independent"
+  ],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Split into four lemma issues (#4-#7). Flow theory for C1 fields on an open set was built from scratch (own Gronwall-style continuous dependence, uniqueness, uniform local existence, global extension inside the compact omega-limit set). Section monotonicity uses our own Jordan curve theorem (Theorems/PoincareBendixson/Jordan, proved in this repo). Jordan is applied to a closed loop made of an orbit arc and a section segment. Assembly: Omega is connected without any boundedness of the orbit (a compact level set of the distance to one piece separates); a periodic orbit in Omega equals Omega by open-and-closed using 'Omega meets an open section in at most one point'; connecting orbits via finite fixed points plus connectedness of alpha/omega limits. No case of the statement was weakened."
+}
