@@ -23,3 +23,7 @@ import Theorems.PoincareBendixson.Jordan.Proof.Assemble
 import Theorems.PoincareBendixson.Lemmas.SectionJordan
 import Theorems.PoincareBendixson.Lemmas.SectionTopo
 import Theorems.PoincareBendixson.Lemmas.SectionDyn
+import Theorems.PoincareBendixson.Lemmas.Conn
+import Theorems.PoincareBendixson.Lemmas.Section
+import Theorems.PoincareBendixson.Lemmas.Periodic
+import Theorems.PoincareBendixson.Proof
