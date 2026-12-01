@@ -1,27 +1,20 @@
-# <Theorem name>
+# Poincaré–Bendixson theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+In a planar dynamical system, a non-empty compact ω-limit set with finitely many fixed points is a fixed point, a periodic orbit, or fixed points joined by homoclinic or heteroclinic orbits.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Poincaré–Bendixson theorem".
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/PoincareBendixson/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+Split into four lemma issues (#4-#7). Flow theory for C1 fields on an open set was built from scratch (own Gronwall-style continuous dependence, uniqueness, uniform local existence, global extension inside the compact omega-limit set). Section monotonicity uses our own Jordan curve theorem (Theorems/PoincareBendixson/Jordan, proved in this repo). Jordan is applied to a closed loop made of an orbit arc and a section segment. Assembly: Omega is connected without any boundedness of the orbit (a compact level set of the distance to one piece separates); a periodic orbit in Omega equals Omega by open-and-closed using 'Omega meets an open section in at most one point'; connecting orbits via finite fixed points plus connectedness of alpha/omega limits. No case of the statement was weakened.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
-
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +22,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
