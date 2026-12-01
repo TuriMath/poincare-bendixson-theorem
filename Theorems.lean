@@ -7,3 +7,4 @@ import Theorems.PoincareBendixson.Lemmas.ContDep
 import Theorems.PoincareBendixson.Lemmas.Exist
 import Theorems.PoincareBendixson.Lemmas.Global
 import Theorems.PoincareBendixson.Lemmas.Omega
+import Theorems.PoincareBendixson.Lemmas.FlowBox
